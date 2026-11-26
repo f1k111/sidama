@@ -1,0 +1,64 @@
+:root{
+  --bg:#F4F5F2; --surface:#FFFFFF; --ink:#141A18; --muted:#5B6662; --line:#E2E5E0;
+  --accent:#0E6E5C; --accent-ink:#FFFFFF; --accent-soft:#E3F1EC;
+  --warn:#B45309; --warn-soft:#FDF1E2; --danger:#B4381A; --danger-soft:#FBEAE4;
+  --dark:#0F1513; --r:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Display",Inter,sans-serif;letter-spacing:-0.02em;margin:0}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-size:12.5px;letter-spacing:-0.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:var(--r);border:1px solid transparent;font:600 14px Inter,sans-serif;cursor:pointer}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-danger{background:var(--danger);color:#fff}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:600;font-size:13px}
+.input{height:44px;border:1px solid var(--line);border-radius:var(--r);padding:0 14px;font:400 14px Inter,sans-serif;color:var(--ink);background:#fff;display:flex;align-items:center;gap:10px}
+.input.focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.input .ph{color:#8A938F}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600}
+.b-green{background:var(--accent-soft);color:var(--accent)}
+.b-warn{background:var(--warn-soft);color:var(--warn)}
+.b-red{background:var(--danger-soft);color:var(--danger)}
+.b-grey{background:#EEF0EC;color:var(--muted)}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* app shell */
+.app{display:flex;min-height:100vh}
+.side{width:248px;background:var(--dark);color:#C9D2CE;padding:22px 16px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;padding:0 8px}
+.mark{width:32px;height:32px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#fff;font:700 15px "Inter Display",sans-serif}
+.brand b{font:700 17px "Inter Display",sans-serif;letter-spacing:-0.02em}
+.brand small{display:block;font-size:11.5px;color:#8D9893;font-weight:500}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6E7A75;padding:0 10px 6px}
+.nav a{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:8px;color:#C9D2CE;text-decoration:none;font-weight:500}
+.nav a.on{background:#1C2622;color:#fff}
+.nav a .count{margin-left:auto;font-size:11.5px;background:#26322D;color:#C9D2CE;border-radius:6px;padding:1px 7px}
+.side-foot{margin-top:auto;border-top:1px solid #222D29;padding:16px 8px 0;display:flex;flex-direction:column;gap:10px;font-size:12px;color:#8D9893}
+.side-foot .row{display:flex;justify-content:space-between}
+.side-foot .row span:last-child{color:#E4EAE7}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:68px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 32px}
+.top .crumb{color:var(--muted);font-size:13px}
+.top .crumb b{color:var(--ink)}
+.search{margin-left:auto;width:320px}
+.user{display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:#DCE7E2;color:var(--accent);display:grid;place-items:center;font-weight:700}
+.content{padding:28px 32px;display:flex;flex-direction:column;gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stat{padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.stat .k{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:8px}
+.stat .v{font:700 30px "Inter Display",sans-serif;letter-spacing:-0.03em}
+.stat .s{font-size:12.5px;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);background:#FAFBF9}
+td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.act{display:flex;gap:6px}
+.ib{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);background:#fff}
+.ib.del{color:var(--danger)}
+.overlay{position:fixed;inset:0;background:rgba(12,18,16,.48);display:grid;place-items:center}

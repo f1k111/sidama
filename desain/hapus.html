@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>SiDaMa — Data Mahasiswa</title><link rel="stylesheet" href="base.css">
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.thead{display:flex;align-items:center;gap:12px;padding:16px 16px}
+.thead h2{font-size:17px}
+.name b{display:block;font-weight:600}
+.name span{font-size:12.5px;color:var(--muted)}
+.log{padding:0}
+.log .h{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.log .h h2{font-size:17px}
+.ev{display:flex;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.dot{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none}
+.ev .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ev .t b{font-size:13.5px;font-weight:600}
+.ev .t span{font-size:12px;color:var(--muted)}
+.pager{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style></head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="mark">S</div><div><b>SiDaMa</b><small>Sistem Data Mahasiswa</small></div></div>
+    <nav class="nav">
+      <div class="lbl">Menu</div>
+      <a><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+      <a class="on"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Data Mahasiswa<span class="count">7</span></a>
+      <a><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Log Aktivitas<span class="count">12</span></a>
+    </nav>
+    <nav class="nav">
+      <div class="lbl">Akun</div>
+      <a><svg class="i" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg>Keluar</a>
+    </nav>
+    <div class="side-foot">
+      <div class="row"><span>Server</span><span class="mono">172.20.10.2</span></div>
+      <div class="row"><span>Protokol</span><span>HTTP :80</span></div>
+      <div class="row"><span>Sesi</span><span style="color:#4ADE9C">Aktif</span></div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div class="crumb">Admin / <b>Data Mahasiswa</b></div>
+      <div class="input search"><svg class="i" viewBox="0 0 24 24" style="color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="ph">Cari NIM atau nama mahasiswa</span></div>
+      <div class="user"><div class="avatar">A</div><div style="line-height:1.25"><b style="font-size:13.5px">admin</b><div style="font-size:12px;color:var(--muted)">Administrator</div></div></div>
+    </header>
+    <div class="content">
+      <div style="display:flex;align-items:flex-end;gap:16px">
+        <div><h1 style="font-size:28px">Data Mahasiswa</h1><div style="color:var(--muted);margin-top:4px">Tambah, ubah dan hapus data mahasiswa yang tersimpan di database.</div></div>
+        <button class="btn btn-primary" style="margin-left:auto"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Tambah Mahasiswa</button>
+      </div>
+      <div class="stats">
+        <div class="card stat"><div class="k"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/></svg>Total mahasiswa</div><div class="v">7</div><div class="s">Tersimpan di tabel mahasiswa</div></div>
+        <div class="card stat"><div class="k" style="color:var(--accent)"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Ditambah hari ini</div><div class="v">2</div><div class="s">Terakhir 14.14 WIB</div></div>
+        <div class="card stat"><div class="k" style="color:var(--danger)"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Dihapus hari ini</div><div class="v">1</div><div class="s">Terakhir 14.16 WIB</div></div>
+        <div class="card stat"><div class="k" style="color:var(--warn)"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Login hari ini</div><div class="v">3</div><div class="s">1 gagal · 2 berhasil</div></div>
+      </div>
+      <div class="split">
+        <div class="card">
+          <div class="thead"><h2>Daftar mahasiswa</h2><span class="badge b-grey">7 data</span>
+            <div style="margin-left:auto;display:flex;gap:8px"><button class="btn btn-ghost" style="height:36px;font-size:13px">Semua prodi<svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
+          <table>
+            <thead><tr><th style="width:44px">No</th><th>NIM</th><th>Nama</th><th>Prodi</th><th>Angkatan</th><th>Status</th><th style="width:90px">Aksi</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td class="mono">2430511001</td><td class="name"><b>Rizky Maulana</b><span>rizky@mhs.example</span></td><td>Teknik Informatika</td><td>2024</td><td><span class="badge b-green">Aktif</span></td><td><div class="act"><span class="ib"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span><span class="ib del"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span></div></td></tr>
+              <tr><td>2</td><td class="mono">2430511014</td><td class="name"><b>Nadia Putri Lestari</b><span>nadia@mhs.example</span></td><td>Teknik Informatika</td><td>2024</td><td><span class="badge b-green">Aktif</span></td><td><div class="act"><span class="ib"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span><span class="ib del"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span></div></td></tr>
+              <tr><td>3</td><td class="mono">2330511027</td><td class="name"><b>Fajar Ramadhan</b><span>fajar@mhs.example</span></td><td>Teknik Informatika</td><td>2023</td><td><span class="badge b-green">Aktif</span></td><td><div class="act"><span class="ib"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span><span class="ib del"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span></div></td></tr>
+              <tr><td>4</td><td class="mono">2430521008</td><td class="name"><b>Siti Aisyah</b><span>aisyah@mhs.example</span></td><td>Sistem Informasi</td><td>2024</td><td><span class="badge b-green">Aktif</span></td><td><div class="act"><span class="ib"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span><span class="ib del"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span></div></td></tr>
+              <tr><td>5</td><td class="mono">2330521019</td><td class="name"><b>Dimas Prasetyo</b><span>dimas@mhs.example</span></td><td>Sistem Informasi</td><td>2023</td><td><span class="badge b-warn">Cuti</span></td><td><div class="act"><span class="ib"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span><span class="ib del"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span></div></td></tr>
+              <tr style="background:#F4FAF7"><td>6</td><td class="mono">2430511033</td><td class="name"><b>Intan Permata Sari</b><span>intan@mhs.example</span></td><td>Teknik Informatika</td><td>2024</td><td><span class="badge b-green">Baru</span></td><td><div class="act"><span class="ib"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span><span class="ib del"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span></div></td></tr>
+              <tr><td>7</td><td class="mono">2230511041</td><td class="name"><b>Gilang Saputra</b><span>gilang@mhs.example</span></td><td>Teknik Informatika</td><td>2022</td><td><span class="badge b-green">Aktif</span></td><td><div class="act"><span class="ib"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span><span class="ib del"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span></div></td></tr>
+            </tbody>
+          </table>
+          <div class="pager"><span>Menampilkan 1–7 dari 7 data</span><span>Halaman 1 dari 1</span></div>
+        </div>
+        <div class="card log">
+          <div class="h"><h2>Log aktivitas</h2><span class="badge b-grey" style="margin-left:auto">IP tercatat</span></div>
+          <div class="ev"><div class="dot" style="background:var(--danger-soft);color:var(--danger)"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></div><div class="t"><b>Hapus data · 2330521005</b><span class="mono">172.20.10.3 · 14.16</span></div></div>
+          <div class="ev"><div class="dot" style="background:var(--accent-soft);color:var(--accent)"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M12 5v14M5 12h14"/></svg></div><div class="t"><b>Tambah data · 2430511033</b><span class="mono">172.20.10.3 · 14.14</span></div></div>
+          <div class="ev"><div class="dot" style="background:var(--accent-soft);color:var(--accent)"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M20 6 9 17l-5-5"/></svg></div><div class="t"><b>Login berhasil · admin</b><span class="mono">172.20.10.3 · 14.12</span></div></div>
+          <div class="ev"><div class="dot" style="background:var(--warn-soft);color:var(--warn)"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M18 6 6 18M6 6l12 12"/></svg></div><div class="t"><b>Login gagal · admin</b><span class="mono">172.20.10.3 · 14.11</span></div></div>
+          <div class="ev"><div class="dot" style="background:var(--accent-soft);color:var(--accent)"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></div><div class="t"><b>Ubah data · 2330521019</b><span class="mono">172.20.10.2 · 13.58</span></div></div>
+          <div class="ev"><div class="dot" style="background:var(--accent-soft);color:var(--accent)"><svg class="i" viewBox="0 0 24 24" style="width:16px"><path d="M20 6 9 17l-5-5"/></svg></div><div class="t"><b>Login berhasil · admin</b><span class="mono">172.20.10.2 · 13.55</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="overlay"><div class="card" style="width:440px;padding:26px;display:flex;flex-direction:column;gap:16px;box-shadow:0 24px 60px rgba(0,0,0,.25)">
+ <div class="dot" style="width:48px;height:48px;border-radius:12px;background:var(--danger-soft);color:var(--danger);display:grid;place-items:center"><svg class="i" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></div>
+ <div><h2 style="font-size:20px">Hapus data mahasiswa?</h2><p style="margin:6px 0 0;color:var(--muted)">Data berikut akan dihapus permanen dari database.</p></div>
+ <div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center"><div><b>Gilang Saputra</b><div style="font-size:12.5px;color:var(--muted)">Teknik Informatika · 2022</div></div><span class="mono">2230511041</span></div>
+ <div style="display:flex;gap:10px"><button class="btn btn-ghost" style="flex:1">Batal</button><button class="btn btn-danger" style="flex:1">Ya, Hapus Data</button></div>
+</div></div>
+</body></html>
