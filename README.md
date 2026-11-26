@@ -1,8 +1,10 @@
 # SiDaMa — Sistem Data Mahasiswa
 
 Aplikasi web CRUD data mahasiswa berbasis **PHP native + MySQL** untuk tugas mata kuliah
-**Keamanan Data / Keamanan Jaringan**. Website sengaja berjalan di **HTTP biasa (port 80) tanpa HTTPS**
-agar isi request (username, password, data form) dapat diamati dengan **Wireshark**.
+**Keamanan Data / Keamanan Jaringan**. Skenario utama memakai **HTTP biasa (port 80)** agar isi request
+(username, password, data form) dapat diamati dengan **Wireshark**. Sebagai pembanding, website yang sama
+juga bisa dibuka lewat **HTTPS (port 443)** memakai SSL bawaan Laragon, sehingga terlihat bedanya di
+Wireshark ketika trafik dienkripsi (lihat [bagian 4](#4-https-dengan-ssl-laragon-port-443)).
 
 ## 1. Identitas
 
@@ -29,7 +31,8 @@ juga dicatat aplikasi di tabel `log_aktivitas` beserta IP pelaku.
   `TAMBAH`, `UBAH` (beserta field yang berubah), `HAPUS`, lengkap dengan IP, user-agent dan waktu (WIB).
 - Halaman Log Aktivitas dengan filter per IP dan per aksi.
 - Kode tetap aman: PDO prepared statement, escape output `htmlspecialchars`, CSRF token di semua form,
-  `session_regenerate_id` saat login. Satu-satunya "kelemahan" yang disengaja adalah **tidak memakai HTTPS**.
+  `session_regenerate_id` saat login. Satu-satunya "kelemahan" yang disengaja adalah skenario utama
+  **berjalan di HTTP tanpa enkripsi**. HTTPS tetap tersedia lewat port 443 sebagai pembanding.
 - Tanpa resource eksternal (tanpa CDN, Google Fonts, library ikon): capture Wireshark hanya berisi
   trafik ke server.
 - Tampilan responsif (bisa dibuka dari HP, lebar 390px).
@@ -90,7 +93,71 @@ Koneksi database ada di `config/database.php` (host `127.0.0.1`, user `root`, pa
 7. **Catatan keamanan:** phpMyAdmin sebaiknya tetap hanya bisa dibuka dari localhost. Jangan membuka akses
    phpMyAdmin ke jaringan.
 
-## 4. Panduan Wireshark
+## 4. HTTPS dengan SSL Laragon (port 443)
+
+Bagian ini untuk **pembanding**: skenario yang sama diulang lewat HTTPS untuk membuktikan bahwa setelah
+trafik dienkripsi TLS, username, password dan data form tidak bisa dibaca lagi di Wireshark. Kode aplikasi
+tidak perlu diubah. Website yang sama melayani HTTP (port 80) dan HTTPS (port 443) sekaligus.
+
+### 4.1 Mengaktifkan SSL di Laragon
+
+1. Klik kanan ikon Laragon (atau tombol **Menu**) → **Apache** → **SSL** → **Enabled**.
+2. Laragon otomatis:
+   - membuat sertifikat `C:\laragon\etc\ssl\laragon.crt` dan kuncinya `laragon.key`. Sertifikat ini
+     **self-signed**, artinya ditandatangani Laragon sendiri dan bukan oleh CA publik;
+   - menambahkan `Listen 443` di `C:\laragon\etc\apache2\httpd-ssl.conf`;
+   - menambahkan `<VirtualHost _default_:443>` dengan `SSLEngine on` di
+     `C:\laragon\etc\apache2\sites-enabled\00-default.conf`.
+3. **Reload** Apache dari Laragon (atau *Stop* lalu *Start All*).
+4. Uji di laptop: buka `https://localhost/sidama`.
+
+### 4.2 Membuka port 443 di Windows Firewall
+
+Jalankan CMD sebagai Administrator:
+
+```
+netsh advfirewall firewall add rule name="Laragon HTTPS 443" dir=in action=allow protocol=TCP localport=443
+```
+
+### 4.3 Akses dari perangkat Sofi
+
+1. Buka **`https://<IP-laptop>/sidama`**.
+2. Browser akan menampilkan peringatan seperti *"Koneksi Anda tidak bersifat pribadi"*
+   (`NET::ERR_CERT_AUTHORITY_INVALID`), karena sertifikatnya self-signed dan perangkat Sofi tidak mengenal
+   penerbitnya. Untuk praktikum, pilih **Lanjutan → Lanjutkan ke situs**. Koneksi **tetap terenkripsi**;
+   peringatan itu hanya berarti identitas server belum terverifikasi.
+3. Sertifikat Laragon memuat IP laptop **saat sertifikat dibuat** (lihat di *Subject Alternative Name*:
+   klik dua kali `laragon.crt` → tab **Details**). Jika hotspot memberi IP baru, browser juga akan
+   melaporkan nama tidak cocok (`ERR_CERT_COMMON_NAME_INVALID`). Peringatan ini juga bisa dilewati. Untuk
+   membuat ulang sertifikat dengan IP baru, matikan lalu aktifkan lagi **SSL** di Laragon, lalu Reload
+   Apache.
+
+### 4.4 Perbandingan di Wireshark
+
+| Yang diamati | HTTP (port 80) | HTTPS (port 443) |
+|---|---|---|
+| Filter | `tcp.port == 80` / `http` | `tcp.port == 443` / `tls` |
+| `http.request.method == "POST"` | menampilkan login, tambah, ubah, hapus | **tidak menampilkan apa pun**, karena request HTTP ada di dalam TLS |
+| Username & password | terbaca di *HTML Form URL Encoded* | tidak terbaca |
+| Cookie `PHPSESSID` | terbaca (`http.cookie contains "PHPSESSID"`) | tidak terbaca |
+| URL & parameter `?q=` | terbaca | tidak terbaca |
+| *Follow → HTTP Stream* / *Follow → TLS Stream* | isi request & response lengkap | hanya *Application Data* acak |
+| Yang tetap terlihat | semuanya | IP sumber & tujuan, port, waktu, ukuran paket, *handshake* TLS |
+
+Filter tambahan untuk HTTPS:
+
+- `tls.handshake.type == 1`: *Client Hello* (awal koneksi HTTPS dari perangkat Sofi)
+- `tls.handshake.type == 2`: *Server Hello* (versi TLS & cipher yang dipilih server)
+- `tls.record.content_type == 23`: paket *Application Data* (isi yang terenkripsi)
+
+> Catatan: Apache Laragon biasanya memakai **TLS 1.3**. Di TLS 1.3 sertifikat server ikut dienkripsi, jadi
+> paket *Certificate* tidak terlihat di Wireshark. Jika dibuka lewat IP (bukan nama domain), browser
+> biasanya tidak mengirim SNI, sehingga *Client Hello* juga tidak memuat nama situs.
+
+Log Aktivitas di aplikasi tetap mencatat IP, jam dan aksi Sofi saat lewat HTTPS. Dengan begitu tetap bisa
+dibuktikan **siapa melakukan apa**, walaupun isi request tidak terbaca di Wireshark.
+
+## 5. Panduan Wireshark
 
 1. Buka Wireshark → pilih interface **Wi-Fi** (adapter yang tersambung ke hotspot) → mulai capture.
 2. Filter yang dipakai:
@@ -119,7 +186,7 @@ Nama field yang akan terlihat di Wireshark:
 > Catatan: jika website dibuka dari laptop sendiri lewat `localhost`, trafiknya lewat *loopback* dan tidak
 > muncul di interface Wi-Fi. Untuk pengujian, akses dari perangkat Sofi lewat IP laptop.
 
-## 5. Skenario uji untuk Sofi
+## 6. Skenario uji untuk Sofi
 
 Lakukan berurutan, catat jam tiap langkah:
 
@@ -131,11 +198,13 @@ Lakukan berurutan, catat jam tiap langkah:
 6. **Hapus** 1 data.
 7. **Cari** data lewat kotak "Cari NIM atau nama" lalu tekan Enter.
 8. **Logout**.
+9. *(Pembanding)* Ulangi langkah 1–8 lewat **`https://<IP-laptop>/sidama`**, lalu bandingkan hasil
+   capture-nya dengan versi HTTP (lihat [bagian 4.4](#44-perbandingan-di-wireshark)).
 
 Setelah itu Taufiq membuka menu **Log Aktivitas**, memfilter IP Sofi, lalu mencocokkan setiap baris
 (IP & jam) dengan paket di Wireshark.
 
-## 6. Akun default
+## 7. Akun default
 
 | Username | Password | Nama | Keterangan |
 |---|---|---|---|
@@ -148,5 +217,8 @@ Setelah itu Taufiq membuka menu **Log Aktivitas**, memfilter IP Sofi, lalu menco
 > php -r "echo password_hash('PasswordBaru', PASSWORD_BCRYPT);"
 > ```
 > lalu ganti kolom `password` di tabel `admin` lewat phpMyAdmin. Setelah selesai praktikum, hapus juga
-> aturan firewall port 80:
-> `netsh advfirewall firewall delete rule name="Laragon HTTP 80"`.
+> aturan firewall port 80 dan 443:
+> ```
+> netsh advfirewall firewall delete rule name="Laragon HTTP 80"
+> netsh advfirewall firewall delete rule name="Laragon HTTPS 443"
+> ```
